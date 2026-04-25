@@ -1,0 +1,31 @@
+repos:
+  # ── GitLeaks: detect secrets before commit ──
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.2
+    hooks:
+      - id: gitleaks
+        name: 🔒 GitLeaks — detect secrets
+        description: Scan for secrets/tokens in staged files
+        entry: gitleaks protect --staged --redact --config .gitleaks.toml
+        language: golang
+        pass_filenames: false
+
+  # ── Basic quality checks ──
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+
+  # ── Python linting ──
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.3.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format

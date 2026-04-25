@@ -1,0 +1,1 @@
+# conftest.py — shared fixtures (sqlite3, no SQLAlchemy)

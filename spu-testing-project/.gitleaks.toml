@@ -1,0 +1,25 @@
+# GitLeaks configuration for pre-commit and CI
+# Detects accidentally committed secrets, API keys, tokens, passwords
+
+[extend]
+# Inherit GitLeaks default rules
+useDefault = true
+
+[allowlist]
+# Ignore these files/patterns (test files with fake secrets)
+paths = [
+    '''tests/''',
+    '''README.md''',
+]
+# Ignore known-safe patterns
+regexes = [
+    '''dev-secret-key''',   # Explicit dev placeholder
+]
+
+[[rules]]
+id = "flask-secret-key"
+description = "Flask secret key in source code"
+regex = '''SECRET_KEY\s*=\s*["'][^"']{8,}["']'''
+tags = ["key", "flask"]
+[rules.allowlist]
+regexes = ['''dev-secret-key''', '''os\.environ''', '''getenv''']
